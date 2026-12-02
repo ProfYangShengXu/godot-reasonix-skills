@@ -8,7 +8,7 @@
  */
 
 import { copyFile, mkdir, access } from "node:fs/promises";
-import { join, relative, basename, extname } from "node:path";
+import { join, relative, basename, extname, resolve, isAbsolute } from "node:path";
 
 // ─── 类型定义 ───
 
@@ -100,8 +100,11 @@ function sanitizeFileName(name: string): string {
 
 /** 文件系统路径 → Godot res:// 路径 */
 function fsToGodotPath(fsPath: string, projectRoot: string): string | null {
-  if (!fsPath.startsWith(projectRoot)) return null;
-  const rel = relative(projectRoot, fsPath).replace(/\\/g, "/");
+  // 用 relative 判定归属，避免 "game" 误匹配 "game_copy" 这类同前缀兄弟目录
+  const rel = relative(resolve(projectRoot), resolve(fsPath)).replace(/\\/g, "/");
+  if (!rel || rel === "." || rel.startsWith("../") || rel === ".." || isAbsolute(rel)) {
+    return null;
+  }
   return "res://" + rel;
 }
 
