@@ -80,6 +80,9 @@ const EXT_TO_TYPE: Record<string, ResourceType> = {
 
 // ─── 文件名清理 ───
 
+/** 清理后的文件名主体最大长度（不含扩展名） */
+const MAX_FILENAME_LEN = 128;
+
 /** 清理文件名：去特殊字符、转空格为下划线、保留扩展名 */
 function sanitizeFileName(name: string): string {
   const ext = extname(name);
@@ -92,7 +95,7 @@ function sanitizeFileName(name: string): string {
     .replace(/_+/g, "_")
     .replace(/^_/, "")
     .replace(/_$/, "")
-    .slice(0, 128); // 长度限制
+    .slice(0, MAX_FILENAME_LEN);
   return cleaned + ext.toLowerCase();
 }
 

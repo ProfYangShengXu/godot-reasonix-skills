@@ -180,15 +180,20 @@ export function RenderGdScript(input: CreateScriptInput): string {
 
 // ─── 生成 ext_resource ID ───
 
+/** Godot ext_resource ID 哈希后缀长度 */
+const EXT_RESOURCE_HASH_LEN = 6;
+
 function makeExtResourceId(path: string): string {
-  // Godot 用 "1_" + 6 字符哈希
+  // Godot 用 "1_" + 固定长度哈希
   let hash = 0;
   for (let i = 0; i < path.length; i++) {
     const char = path.charCodeAt(i);
     hash = ((hash << 5) - hash) + char;
     hash = hash & 0xffffffff; // Convert to 32-bit int
   }
-  const suffix = Math.abs(hash).toString(36).slice(0, 6).padStart(6, "0");
+  const suffix = Math.abs(hash).toString(36)
+    .slice(0, EXT_RESOURCE_HASH_LEN)
+    .padStart(EXT_RESOURCE_HASH_LEN, "0");
   return `1_${suffix}`;
 }
 

@@ -62,6 +62,9 @@ const LOG_TCP_PORT = 42070;
 /** 端口连通性探测超时（ms），TCP/UDP 探活共用 */
 const PROBE_TIMEOUT_MS = 500;
 
+/** UDP 输入发送等待 ACK 的超时（ms） */
+const UDP_SEND_TIMEOUT_MS = 2000;
+
 // ─── G5-A1: 检测插件 ───
 
 /**
@@ -179,7 +182,7 @@ export async function sendInput(
     const timeout = setTimeout(() => {
       client.close();
       resolve({ status: "error", error: "UDP 发送超时" });
-    }, 2000);
+    }, UDP_SEND_TIMEOUT_MS);
 
     client.on("message", (msg) => {
       clearTimeout(timeout);
