@@ -65,6 +65,9 @@ const PROBE_TIMEOUT_MS = 500;
 /** UDP 输入发送等待 ACK 的超时（ms） */
 const UDP_SEND_TIMEOUT_MS = 2000;
 
+/** 错误信息中附带的输出片段最大长度 */
+const ERROR_SNIPPET_MAX_CHARS = 200;
+
 // ─── G5-A1: 检测插件 ───
 
 /**
@@ -271,13 +274,13 @@ function sendStdioCommand(
 
     const timer = setTimeout(() => {
       child.kill("SIGTERM");
-      reject(new Error(`进程超时 (${timeoutSec}s): ${stderr.slice(0, 200)}`));
+      reject(new Error(`进程超时 (${timeoutSec}s): ${stderr.slice(0, ERROR_SNIPPET_MAX_CHARS)}`));
     }, timeoutSec * 1000);
 
     child.on("close", (code) => {
       clearTimeout(timer);
       if (code !== 0 && !stdout) {
-        reject(new Error(`进程退出码 ${code}: ${stderr.slice(0, 200)}`));
+        reject(new Error(`进程退出码 ${code}: ${stderr.slice(0, ERROR_SNIPPET_MAX_CHARS)}`));
         return;
       }
       try {
@@ -293,7 +296,7 @@ function sendStdioCommand(
             return;
           } catch { /* 跳过非 JSON 行 */ }
         }
-        reject(new Error(`无法解析 MCP 响应: ${stdout.slice(0, 200)}`));
+        reject(new Error(`无法解析 MCP 响应: ${stdout.slice(0, ERROR_SNIPPET_MAX_CHARS)}`));
       }
     });
 

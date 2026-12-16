@@ -11,6 +11,9 @@
 import { RunGodot, type RunGodotInput, type RunGodotOutput } from "./godot_cli";
 import { ParseLogText, SummarizeLogs, type LogEntry, type LogSummary } from "./log_parser";
 
+/** 捕获日志时 RunGodot 的默认超时（秒） */
+const DEFAULT_CAPTURE_TIMEOUT_SEC = 30;
+
 // ─── 类型定义 ───
 
 export interface CaptureLogsInput {
@@ -70,7 +73,7 @@ export async function CaptureLogs(
   const runInput: RunGodotInput = {
     project_root,
     args: godot_args ?? [],
-    timeout_sec: timeout_sec ?? 30,
+    timeout_sec: timeout_sec ?? DEFAULT_CAPTURE_TIMEOUT_SEC,
     godot_path,
   };
 
@@ -167,7 +170,7 @@ async function main() {
 
   const timeoutSec = timeoutIdx >= 0 && args[timeoutIdx + 1]
     ? parseInt(args[timeoutIdx + 1]!, 10)
-    : 30;
+    : DEFAULT_CAPTURE_TIMEOUT_SEC;
 
   const result = await CaptureLogs({
     project_root: projectRoot,
