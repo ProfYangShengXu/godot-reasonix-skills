@@ -197,7 +197,6 @@ export async function AnalyzeLogsWithLLM(
 
   for (const err of summary.top_errors.slice(0, 5)) {
     if (err.file && err.file.startsWith("res://")) {
-      const fsPath = err.file.replace("res://", project_root + "/");
       // 转换为实际文件路径
       const actualPath = join(project_root, err.file.replace("res://", ""));
       if (existsSync(actualPath)) {

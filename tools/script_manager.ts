@@ -8,7 +8,6 @@
  */
 
 import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ParseTscn, serializeTscn } from "./scene_generator.js";
 
 // ─── 类型定义 ───

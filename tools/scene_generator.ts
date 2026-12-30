@@ -311,7 +311,6 @@ function parseTscn(content: string): TscnDocument {
     connections: [],
   };
 
-  let currentSection: string | null = null;
   let currentSubResource: TscnDocument["subResources"][number] | null = null;
   let currentNode: TscnNode | null = null;
 
@@ -347,8 +346,6 @@ function parseTscn(content: string): TscnDocument {
         doc.subResources.push(currentSubResource);
         currentSubResource = null;
       }
-
-      currentSection = sectionType;
 
       if (sectionType === "gd_scene") {
         doc.uid = attrs.uid || "";

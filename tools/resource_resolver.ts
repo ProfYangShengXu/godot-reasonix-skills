@@ -58,26 +58,6 @@ const TYPE_DIR_MAP: Record<ResourceType, string> = {
   shader: "assets/shaders",
 };
 
-/** Godot 支持的常见拓展名 → 资源类型映射 */
-const EXT_TO_TYPE: Record<string, ResourceType> = {
-  png: "texture",
-  jpg: "texture",
-  jpeg: "texture",
-  webp: "texture",
-  svg: "texture",
-  bmp: "texture",
-  tga: "texture",
-  ogg: "audio",
-  mp3: "audio",
-  wav: "audio",
-  flac: "audio",
-  ttf: "font",
-  otf: "font",
-  glsl: "shader",
-  shader: "shader",
-  gdshader: "shader",
-};
-
 // ─── 文件名清理 ───
 
 /** 清理后的文件名主体最大长度（不含扩展名） */

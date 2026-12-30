@@ -126,17 +126,11 @@ const RE_COND_ERROR = /^\s*COND\s+(.+?)\.\s*Return(?:ing)?:\s*(.+)$/i;
 /** GDScript traceback 行：  res://scripts/player.gd:42 */
 const RE_TRACEBACK = /^\s*(?:at\s+)?(res:\/\/\S+\.gd):(\d+)/i;
 
-/** 用户 print() 输出 */
-const RE_PRINT = /^(.+)$/;
-
 /** 结构化 LOG 格式：  LOG:INFO:message 或 LOG:ERROR:message  */
 const RE_STRUCTURED_LOG = /^LOG:(ERROR|WARN|INFO|DEBUG):(.+)$/;
 
 /** Godot 运行起始标记 */
 const RE_GODOT_START = /^Godot\s+Engine\s+v?[\d.]+/i;
-
-/** 时间戳（Godot 可能输出的相对时间） */
-const RE_TIMESTAMP = /^\[?(\d{2}:\d{2}:\d{2})\]?\s*/;
 
 // ─── 匹配器链 ───
 
